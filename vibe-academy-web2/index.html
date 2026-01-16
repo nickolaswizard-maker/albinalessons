@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>Урок 1: Анатомия Агента</title>
+    <!-- Подключаем скрипт Telegram WebApp -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 10%;"></div>
+            </div>
+            <h1>🧠 Мозг или Рыбка?</h1>
+            <p class="subtitle">Урок 1. Основы</p>
+        </header>
+
+        <!-- Аудио Плеер -->
+        <section class="card player-card">
+            <div class="icon">🎧</div>
+            <div class="audio-info">
+                <h3>Слушать подкаст</h3>
+                <p>Чем Агент отличается от Чат-бота?</p>
+            </div>
+            <!-- Аудиофайл урока -->
+            <audio controls src="assets/lesson_1_audio.m4a" class="audio-player"></audio>
+        </section>
+
+        <!-- Квиз -->
+        <section class="card quiz-card" id="quiz-section">
+            <h3>🧪 Лабораторная работа</h3>
+            <p class="question">Представь, что я (твой бот) потерял доступ к Базе Данных. Кем я стану?</p>
+
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, false)">
+                    <span class="emoji">🤖</span>
+                    <span class="text">Злым Терминатором</span>
+                </button>
+
+                <button class="option-btn" onclick="checkAnswer(this, true)">
+                    <span class="emoji">🐠</span>
+                    <span class="text">Рыбкой Дори (забуду всё)</span>
+                </button>
+
+                <button class="option-btn" onclick="checkAnswer(this, false)">
+                    <span class="emoji">🔮</span>
+                    <span class="text">Магом-Предсказателем</span>
+                </button>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+        </section>
+
+        <!-- Кнопка действия (появляется после успеха) -->
+        <div id="main-action" class="hidden">
+            <button class="main-btn" onclick="finishLesson()">
+                ✨ Забрать Ачивку и Выйти
+            </button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
